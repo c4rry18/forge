@@ -8,10 +8,10 @@ const confirm_btn = document.getElementById("confirm-input-btn");
 function wait(ms: number): Promise<void>{
     return new Promise(resolve => setTimeout(resolve,ms));
 }
-async function waitUntil(USI: UserInput,condition?: () => boolean,con?: (arg: [UserInput]) => boolean): Promise<void> {
+export async function waitUntil(USI: UserInput,condition?: () => boolean,con?: (a:[UserInput]) => boolean): Promise<void> {
 
     if (condition !== undefined){
-        while (!condition) {
+        while (!condition()) {
             await wait(100);
         }
     }else if (con !== undefined){
@@ -25,7 +25,7 @@ export async function get_values_for_request(): Promise<UserInput> {
     overlay.hidden = false;
   }
   const [fir,sec,thi,tho] = [name_input?.value ?? "",date_input.value ?? "",input_input.value ?? "",Number(CMDI.value) ?? CommandForBackend.none];
-  await waitUntil([fir,sec,thi,tho])
+  await waitUntil({name:fir,date:sec,input: thi,backendCmd:tho},undefined,() => name_input.value !== "" && date_input.value !== "" && input_input.value !== "" && Number(CMDI.value) !== 4)
   return {name:fir,date:sec,input:thi,backendCmd:tho};
 }
 export interface UserInput {
