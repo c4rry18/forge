@@ -2,8 +2,8 @@ import {SendError,DataError} from "./errors"
 import {ADDTOLOG} from "./extend/log";
 import {UserInput,get_values_for_request } from "./extend/get_user_vals";
 
-const log_output = document.getElementById("request-log") as HTMLElement | null;
-const request_button: HTMLElement = document.getElementById("send_request-btn");
+const log_output = document.getElementById("request-log") as HTMLInputElement | null;
+const request_button: HTMLElement = document.getElementById("send_request-btn") as HTMLElement;
 
 request_button?.addEventListener('click', async () => {
   try {
@@ -32,6 +32,6 @@ async function send_request_and_get_response(input: UserInput): Promise<void> {
     }
     //recieve a response from backend and display it on the log!
   } catch (error) {
-    ADDTOLOG("" + error,true);
+    ADDTOLOG("" + error,true,log_output);
   }
 }

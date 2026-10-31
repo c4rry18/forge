@@ -1,6 +1,6 @@
-export function ADDTOLOG(msg: string,isError:boolean,le: HTMLElement) {
-    if (le !== null){
-        console.log("da ist der Fehler")
+export function ADDTOLOG(msg: string,isError:boolean,le: HTMLElement | null) {
+    if (le === null){
+       return;
     }
 
     if (isError) {
