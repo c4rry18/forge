@@ -1,0 +1,15 @@
+:root {
+    --background: #F8FAFC;
+}
+body {
+    background-color: var(--background);
+}
+.request-log-container {
+    background-color: black;
+}
+#get-data-overlay[hidden] {
+    display: none;
+}
+#get-data-overlay {
+    background-color: black;
+}

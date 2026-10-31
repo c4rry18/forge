@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+        <button id="send_request-btn">send request</button>
+        <div id="get-data-overlay" hidden>
+            <input id="name-input" type="text" placeholder="your name...">
+            <label for="name-input"></label>
+            <input id="date-input" type="date" placeholder="your date...">
+            <label for="date-input"></label>
+            <input id="input-input" type="text" placeholder="what you need from Server...">
+            <label for="input-input"></label>
+            <button id="confirm-input-btn">confirm</button>
+            <label for="SelectCommand"></label>
+            <select id="SelectCommand">
+                <option value="Remove">Remove</option>
+                <option value="Add">Add</option>
+                <option value="Return">Return</option>
+                <option value="ListRightsOfUser">list the rigths</option>
+            </select>
+        </div>
+        <label for="request-log"></label>
+        <div class="request-log" id="request-log"></div>
+        <button id="test">test</button>
+        <script type="module" src="main.ts"></script>
+</body>
+</html>
