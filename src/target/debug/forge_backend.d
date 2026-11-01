@@ -1,0 +1,1 @@
+/home/justadev/projekts/forge/src/target/debug/forge_backend: /home/justadev/projekts/forge/src/rust/backend.rs /home/justadev/projekts/forge/src/rust/main.rs /home/justadev/projekts/forge/src/rust/sql.rs

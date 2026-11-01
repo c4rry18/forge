@@ -1,5 +1,5 @@
 [package]
-name = "tests"
+name = "forge_backend"
 version = "0.1.0"
 edition = "2024"
 
@@ -12,3 +12,6 @@ serde_json = "1"
 rusqlite = { version = "0.40.1", features = ["bundled"] }
 reqwest = { version = "0.12", features = ["json"] }
 
+[[bin]]
+name="forge_backend"
+path="rust/main.rs"
