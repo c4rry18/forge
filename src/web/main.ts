@@ -2,7 +2,7 @@ import {SendError,DataError} from "./errors"
 import {ADDTOLOG} from "./extend/log";
 import {UserInput,get_values_for_request } from "./extend/get_user_vals";
 
-const log_output = document.getElementById("request-log") as HTMLInputElement | null;
+export const log_output = document.getElementById("request-log") as HTMLInputElement | null;
 const request_button: HTMLElement = document.getElementById("send_request-btn") as HTMLElement;
 
 request_button?.addEventListener('click', async () => {
@@ -11,11 +11,11 @@ request_button?.addEventListener('click', async () => {
     await send_request_and_get_response(datafromuser);
   } catch(err) {
 
-    const aktuellesLog = document.getElementById("request-log");
+    const log = document.getElementById("request-log");
 
-    const fehlermeldung = err instanceof Error ? err.message : String(err);
+    const error = err instanceof Error ? err.message : String(err);
 
-    new DataError(fehlermeldung, aktuellesLog);
+    new DataError(error, log);
   }
 });
 async function send_request_and_get_response(input: UserInput): Promise<void> {

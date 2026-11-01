@@ -1,0 +1,23 @@
+
+services:
+  # 1. Rust backend
+  backend:
+    build: .               # Sagt Docker: Nutze das Dockerfile im aktuellen Ordner!
+    volumes:
+      - .:/usr/src/app     # Spiegelt deinen Code für Live-Updates
+    ports:
+      - "8080:8080"        # Dein Axum-Port
+    environment:
+      - RUST_BACKTRACE=1   # Zeigt dir detaillierte Fehler im Terminal, falls Rust abstürzt
+
+  # 2. html/css/typescript frontend
+  frontend:
+    image: node:20-slim
+    volumes:
+      - ./src/web:/usr/src/app
+    working_dir: /usr/src/app
+    ports:
+      - "3000:3000"
+    command: npm run dev
+    depends_on:
+      - backend

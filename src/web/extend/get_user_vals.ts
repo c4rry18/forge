@@ -1,3 +1,5 @@
+import { DataError } from "../errors";
+
 const overlay = document.getElementById("get-data-overlay");
 const name_input = document.getElementById("name-input") as HTMLInputElement;
 const date_input = document.getElementById("date-input") as HTMLInputElement;
@@ -20,13 +22,19 @@ export async function waitUntil(USI: UserInput,condition?: () => boolean,con?: (
         }
     }
 }
+import { log_output } from "../main";
 export async function get_values_for_request(): Promise<UserInput> {
-  if (overlay != null){
-    overlay.hidden = false;
+  try{
+
+    if (overlay != null){
+      overlay.hidden = false;
+    }
+    const [fir,sec,thi,tho] = [name_input?.value ?? "",date_input.value ?? "",input_input.value ?? "",Number(CMDI.value) ?? CommandForBackend.none];
+    await waitUntil({name:fir,date:sec,input: thi,backendCmd:tho},undefined,() => name_input.value !== "" && date_input.value !== "" && input_input.value !== "" && Number(CMDI.value) !== 4)
+    return {name:fir,date:sec,input:thi,backendCmd:tho};
+  }catch {
+    throw new DataError("",log_output);
   }
-  const [fir,sec,thi,tho] = [name_input?.value ?? "",date_input.value ?? "",input_input.value ?? "",Number(CMDI.value) ?? CommandForBackend.none];
-  await waitUntil({name:fir,date:sec,input: thi,backendCmd:tho},undefined,() => name_input.value !== "" && date_input.value !== "" && input_input.value !== "" && Number(CMDI.value) !== 4)
-  return {name:fir,date:sec,input:thi,backendCmd:tho};
 }
 export interface UserInput {
   name: string;
