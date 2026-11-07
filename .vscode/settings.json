@@ -1,0 +1,12 @@
+{
+    "sqltools.useNodeRuntime": true,
+    "sqltools.connections": [
+        {
+            "previewLimit": 50,
+            "driver": "SQLite",
+            "name": "forge test",
+            "group": "forge",
+            "database": "${workspaceFolder:forge}/src/SQL/database.db"
+        }
+    ]
+}

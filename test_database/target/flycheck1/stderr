@@ -1,4 +1,4 @@
     Checking test_database v0.1.0 (/home/justadev/projekts/forge/test_database)
-error: could not compile `test_database` (bin "test_database") due to 1 previous error
+error: could not compile `test_database` (bin "test_database") due to 1 previous error; 1 warning emitted
 warning: build failed, waiting for other jobs to finish...
-error: could not compile `test_database` (bin "test_database" test) due to 1 previous error
+error: could not compile `test_database` (bin "test_database" test) due to 1 previous error; 1 warning emitted

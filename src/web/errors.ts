@@ -29,11 +29,3 @@ export class DataError extends Error {
         }
     }
 }
-export class InjektionCheckError extends Error{
-    constructor(message: string,){
-        super(message);
-        this.name = "InjektionCheckError";
-        Object.setPrototypeOf(this,InjektionCheckError.prototype);
-        console.error(message);
-    }
-}

@@ -5,12 +5,21 @@ struct Row<'a> {
     id: &'a str,
     field: HashMap<&'a str,&'a str>,
 }
+#[derive(Debug)]
 struct Database {
     name: String,
     file: PathBuf,
     rows: Vec<Row<'a>>,
 }
-mod UserData{
+mod parse {
+    fn parse_command(cmd: String){
+
+    }
+    pub fn execute_final_result(){
+
+    }
+}
+mod userdata{
     use super::*;
     impl Database {
         pub fn load(target: PathBuf) -> Result<Self,()>{

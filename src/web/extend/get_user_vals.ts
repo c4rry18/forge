@@ -29,16 +29,15 @@ export async function get_values_for_request(): Promise<UserInput> {
     if (overlay != null){
       overlay.hidden = false;
     }
-    const [fir,sec,thi,tho] = [name_input?.value ?? "",date_input.value ?? "",input_input.value ?? "",Number(CMDI.value) ?? CommandForBackend.none];
-    await waitUntil({name:fir,date:sec,input: thi,backendCmd:tho},undefined,() => name_input.value !== "" && date_input.value !== "" && input_input.value !== "" && Number(CMDI.value) !== 4)
-    return {name:fir,date:sec,input:thi,backendCmd:tho};
+    const [fir,sec,tho] = [name_input?.value ?? "",input_input.value ?? "",Number(CMDI.value) ?? CommandForBackend.none];
+    await waitUntil({name:fir,input:sec,backendCmd:tho},undefined,() => name_input.value !== "" && date_input.value !== "" && input_input.value !== "" && Number(CMDI.value) !== 4)
+    return {name:fir,input:sec,backendCmd:tho};
   }catch {
     throw new DataError("",log_output);
   }
 }
 export interface UserInput {
   name: string;
-  date: string;
   input: string;
   backendCmd: CommandForBackend;
 }

@@ -8,7 +8,6 @@ use reqwest::Client;
 #[derive(Debug,Deserialize, Serialize)]
 struct Request {
     name: String,
-    date: String,
     input: String,
     command: CommandForBackend,
 }
@@ -18,11 +17,11 @@ pub enum CommandForBackend {
     Remove,
     Return,
     ListRightsOfUser,
-    none,
+    None,
 }
 async fn receive_request(Json(request): Json<Request>) -> String{
-    println!("recieved,{:?} on the {:?} with input {:?} with command {:?}",request.name,request.date,request.input,request.command);
-    format!("{},{},{},{:?}",request.name,request.date,request.input,request.command)
+    println!("recieved,{:?} with input {:?} with command {:?}",request.name,request.input,request.command);
+    format!("{},{},{:?}",request.name,request.input,request.command)
 }
 #[tokio::main]
 pub async fn get_request_from_frontend() -> Result<(),Box<dyn std::error::Error>>{
