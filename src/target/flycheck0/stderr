@@ -1,3 +1,4 @@
+    Blocking waiting for file lock on package cache
     Checking forge_backend v0.1.0 (/home/justadev/projekts/forge/src)
 error: could not compile `forge_backend` (bin "forge_backend") due to 1 previous error; 3 warnings emitted
 warning: build failed, waiting for other jobs to finish...
