@@ -13,10 +13,10 @@ struct Database {
 }
 mod parse {
     fn parse_command(cmd: String){
-
+        //parse a command  from **cmd** and push the action to execute 
     }
     pub fn execute_final_result(){
-
+        
     }
 }
 mod userdata{
